@@ -30,7 +30,7 @@ public sealed class Characters(SaveServer saves, HashUtil hash, GameController g
     private const string SessionCookie = "PHPSESSID";
 
     // these are about the account, not about one of its characters
-    private static readonly string[] AccountPaths = ["/launcher", "/client/game/mode", "/v2/client/game/profiles"];
+    private static readonly string[] AccountPaths = ["/launcher", "/client/game/mode", "/v2/client/game/profiles", "/fika/raid/headless/start"];
 
     private readonly ConcurrentDictionary<MongoId, MongoId> _seasonSaves = new();
 
