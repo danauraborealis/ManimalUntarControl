@@ -12,7 +12,7 @@ using SPTarkov.Server.Core.Utils.Cloners;
 namespace UntarControl.Server;
 
 [Injectable(InjectionType.Singleton)]
-public sealed class Season(ModData data, Characters characters, Containers containers, ICloner cloner)
+public sealed class Season(ModData data, Characters characters, Headless headless, Containers containers, ICloner cloner)
 {
     private readonly ConditionalWeakTable<LocationBase, object> _seasonRaids = new();
 
@@ -29,7 +29,7 @@ public sealed class Season(ModData data, Characters characters, Containers conta
     // the map list hands out the shared maps, so a season player gets copies
     internal void ChangeMapList(LocationsGenerateAllResponse answer, MongoId session)
     {
-        if (!characters.IsSeason(session)) return;
+        if (!headless.MayBeSeason(session)) return;
         foreach (var (id, map) in answer.Locations.ToList())
         {
             if (map.BotLocationModifier == null) continue;
@@ -42,7 +42,7 @@ public sealed class Season(ModData data, Characters characters, Containers conta
 
     internal void ChangeRaidMap(LocationBase map, MongoId session, bool withLoot)
     {
-        bool season = characters.IsSeason(session);
+        bool season = headless.IsSeason(session);
         containers.Sort(map, season);
         if (!season) return;
         _seasonRaids.AddOrUpdate(map, this);

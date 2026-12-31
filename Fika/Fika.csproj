@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- the main mod only lets this name in -->
+    <AssemblyName>Manimal-UntarControl.Fika</AssemblyName>
+    <RootNamespace>UntarControl.Fika</RootNamespace>
+    <!-- both have a BuildInfo of their own, the one in here wins -->
+    <NoWarn>$(NoWarn);CS0436</NoWarn>
+    <Core>$(GameRoot)\BepInEx\core</Core>
+    <Interop>$(GameRoot)\BepInEx\interop</Interop>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Testing)' == 'true'">
+    <DefineConstants>$(DefineConstants);TESTING</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Client\Client.csproj" Private="false" />
+    <Reference Include="$(Core)\BepInEx.Core.dll;$(Core)\BepInEx.Unity.IL2CPP.dll;$(Core)\Il2CppInterop.Runtime.dll;$(Core)\0Harmony.dll" Private="false" />
+    <Reference Include="$(Interop)\*.dll" Private="false" />
+    <Reference Include="$(GameRoot)\BepInEx\plugins\Fika\Fika.Core.dll" Private="false" />
+  </ItemGroup>
+  <!-- a zip of its own, whoever plays without fika doesn't need it. dotnet build Fika/Fika.csproj -c Release -t:PackageModForDistribution -->
+  <Target Name="PackageModForDistribution" DependsOnTargets="Build">
+    <PropertyGroup>
+      <_Root>$(MSBuildThisFileDirectory)..\</_Root>
+      <_Stage>$(MSBuildProjectDirectory)\obj\Package</_Stage>
+      <_Zip>$(_Root)$(ModDisplayName).Fika-$(ModVersion).zip</_Zip>
+    </PropertyGroup>
+    <Error Condition="'$(Configuration)' != 'Release' Or '$(Testing)' == 'true'" Text="Package a Release build without the test commands." />
+    <Error Condition="Exists('$(_Zip)')" Text="$(_Zip) exists already. Bump ModVersion or move it away." />
+    <RemoveDir Directories="$(_Stage)" />
+    <Copy SourceFiles="$(TargetPath);$(_Root)LICENSE" DestinationFolder="$(_Stage)\BepInEx\plugins\$(ModDisplayName).Fika" />
+    <ZipDirectory SourceDirectory="$(_Stage)" DestinationFile="$(_Zip)" />
+    <Message Text="Packaged: $(_Zip)" Importance="high" />
+  </Target>
+</Project>

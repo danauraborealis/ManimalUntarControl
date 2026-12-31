@@ -30,7 +30,7 @@ public sealed class Characters(SaveServer saves, HashUtil hash, GameController g
     private const string SessionCookie = "PHPSESSID";
 
     // these are about the account, not about one of its characters
-    private static readonly string[] AccountPaths = ["/launcher", "/client/game/mode", "/v2/client/game/profiles"];
+    private static readonly string[] AccountPaths = ["/launcher", "/client/game/mode", "/v2/client/game/profiles", "/fika/raid/headless/start"];
 
     private readonly ConcurrentDictionary<MongoId, MongoId> _seasonSaves = new();
 
@@ -38,12 +38,15 @@ public sealed class Characters(SaveServer saves, HashUtil hash, GameController g
 
     internal MongoId Main(MongoId id) => Note(id, OwnerKey) is { } owner && saves.ProfileExists(owner) ? new MongoId(owner) : id;
 
+    internal MongoId Playing(MongoId main) => Note(main, PlayingKey) != null ? SeasonSave(main) ?? main : main;
+
+    internal bool AnySeason() => saves.GetProfiles().Keys.Any(IsSeason);
+
     internal void PointRequest(HttpContext context)
     {
         if (!context.Request.Cookies.TryGetValue(SessionCookie, out string sent) || !MongoId.IsValidMongoId(sent)) return;
         MongoId main = Main(sent);
-        MongoId wanted = !AccountPaths.Any(p => context.Request.Path.StartsWithSegments(p)) && Note(main, PlayingKey) != null
-            ? SeasonSave(main) ?? main : main;
+        MongoId wanted = AccountPaths.Any(p => context.Request.Path.StartsWithSegments(p)) ? main : Playing(main);
         if (wanted != sent)
             context.Request.Headers.Cookie = context.Request.Headers.Cookie.ToString().Replace(sent, wanted);
     }

@@ -72,7 +72,7 @@ internal static class Padlocks
     }
 
     // the second kind opens with the gas torch: the Labyrinth has two. Terminal and Icebreaker use the same flame, but not on padlocks
-    private static Transform Flame(Switch spot)
+    internal static Transform Flame(Switch spot)
     {
         var set = spot.transform.parent;
         if (!set || string.IsNullOrEmpty(spot.KeyId)) return null;
@@ -82,7 +82,7 @@ internal static class Padlocks
     }
 
     // same as putting the torch on it, just without the flame
-    private static void Burn(Player me, Switch spot, Transform flame)
+    internal static void Burn(Player me, Switch spot, Transform flame)
     {
         if (!spot || spot.DoorState != EDoorState.Locked) return;
         for (int i = 0; i < flame.childCount; i++) flame.GetChild(i).gameObject.SetActive(false);

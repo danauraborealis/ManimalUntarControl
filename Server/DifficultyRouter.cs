@@ -10,9 +10,9 @@ namespace UntarControl.Server;
 
 // after the backport's router, which reads the answer into types that don't know the new names
 [Injectable(InjectionType.Singleton, typePriority: OnLoadOrder.Routers + 2)]
-public sealed class DifficultyRouter(JsonUtil json, ModData data, Characters characters) : DynamicRouter(json,
+public sealed class DifficultyRouter(JsonUtil json, ModData data, Headless headless) : DynamicRouter(json,
 [
-    new RouteAction<EmptyRequestData>("/singleplayer/settings/bot/difficulties", (_, _, session, output, _) => ValueTask.FromResult(Change(output, characters.IsSeason(session), data)))
+    new RouteAction<EmptyRequestData>("/singleplayer/settings/bot/difficulties", (_, _, session, output, _) => ValueTask.FromResult(Change(output, headless.MayBeSeason(session), data)))
 ])
 {
     private static string Change(string output, bool season, ModData data)
