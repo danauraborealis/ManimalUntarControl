@@ -97,7 +97,8 @@ def build(mid, items):
 
     # Rerouting
     k = 'rerouting'
-    find, hand = pair(k, 'intel', 0, [INTEL], 1, True)
+    # quest items don't get the found in raid mark, with it the find never ticks
+    find, hand = pair(k, 'intel', 0, [INTEL], 1, False)
     hunt = kills(k, 'targets', 2, 10, target='Any', maps=['Woods'])
     peace, betray = peaceful(k, 3)
     rerouting = quest(k, 'Rerouting...', LAY_THE_CABLE, '5704e3c2d2720bac5b8b4567', 'PickUp', '/files/quest/icon/untar_rerouting.jpg', [find, hand, hunt, peace],
@@ -105,8 +106,8 @@ def build(mid, items):
          *give(k, 'm18', '617aa4dd8166f034d57de9c5', 3), *give(k, 'case', '6aede7fbb7967b4f540fd89d', 1)],
         {find['id']: "Locate and obtain the UNTAR mobile unit's intelligence reports on Woods", hand['id']: 'Hand over the intelligence reports',
          hunt['id']: 'Eliminate any 10 targets on Woods', peace['id']: 'Do not attack UNTAR officers', betray['id']: 'UNTAR officer killed'},
-        ['One of our mobile units went quiet on Woods while scouting a new route. Bring back their intelligence reports. '
-         'The last report puts them near the scav bunker by the ZB-014 exit. Clear the area while you are there, and leave my people alone.',
+        ['One of our mobile units went quiet in the north of Woods while scouting a new route. They had two cars, near the scav radio tower '
+         'and our old checkpoint. Search both and bring back their intelligence reports. Clear the area while you are there, and leave my people alone.',
          'That is what we needed. We can start planning around it.', 'You fired on UNTAR. We start over, or not at all.'], [betray])
 
     # Decapitate the Hydra
@@ -144,7 +145,7 @@ def build(mid, items):
     city = kills(k, 'city', 0, 10, SCAVS, maps=['Interchange', 'TarkovStreets'])
     customs = kills(k, 'customs', 1, 7, SCAVS, maps=['bigmap'])
     shore = kills(k, 'shoreline', 2, 7, SCAVS, maps=['Shoreline'])
-    quest(k, 'Vanguard', disclosure, 'any', 'Elimination', '/files/quest/icon/UC2.jpg', [city, customs, shore],
+    quest(k, 'Vanguard', disclosure, 'any', 'Elimination', '/files/quest/icon/untar_vanguard.jpg', [city, customs, shore],
         [xp(k, 35000), *give(k, 'eur', EURO, 1895, True), *give(k, 'intel', '5c12613b86f7743bbe2c3f76', 1),
          *give(k, 'maps', '62a0a124de7ac81993580542', 1),
          unlock(k, 'sj1', '5c0e531286f7747fa54205c2', 1), unlock(k, 'grizzly', '590c657e86f77412b013051d', 1)],

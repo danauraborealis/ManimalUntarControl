@@ -472,12 +472,14 @@ save('quests.json', quests)
 save('offers.json', offers)
 print([(items[o['items'][0]['_tpl']]['_name'], o['price'], o['phase'], 'LL%d' % o['level']) for o in offers])
 
-# ---- the Woods folder: beside the ZB-014 bunker, where the wiki's pictures place it. the exact spot is a guess
+# ---- the Woods folder, in one of the unit's two cars at the scav radio tower: on the floor behind the front seats or on the
+# front right seat. the cars stand where live has them, the place in the car is read off the wiki's pictures
 
 root = mid('woods/intel')
-save('woods-intel.json', {'Id': f'untar_mobile_unit_intel [{root}]', 'IsContainer': False, 'useGravity': False, 'randomRotation': False,
-    'Position': {'x': 446.69, 'y': -13.83, 'z': 59.62}, 'Rotation': {'x': 0, 'y': 0, 'z': 0}, 'IsAlwaysSpawn': True, 'IsGroupPosition': False,
-    'GroupPositions': [], 'Root': root, 'Items': [{'_id': root, '_tpl': '6b1ebddd8c7fbcfe570cfb23', 'upd': {'StackObjectsCount': 1}}]})
+CARS = [((211.704, 25.016, -710.271), (1.54, 267.21, 0.06)), ((214.431, 25.28, -702.297), (4.01, 293.17, 13.37))]
+save('woods-intel.json', [{'Id': f'untar_mobile_unit_intel [{root}]', 'IsContainer': False, 'useGravity': False, 'randomRotation': False,
+    'Position': dict(zip('xyz', at)), 'Rotation': dict(zip('xyz', turn)), 'IsAlwaysSpawn': True, 'IsGroupPosition': False,
+    'GroupPositions': [], 'Root': root, 'Items': [{'_id': root, '_tpl': '6b1ebddd8c7fbcfe570cfb23', 'upd': {'StackObjectsCount': 1}}]} for at, turn in CARS])
 
 print('\n'.join(['warnings:'] + sorted(set(warnings))) if warnings else 'no warnings')
 print({r: (sum(len(v) for v in b['inventory']['weaponBuilds'].values()), sum(len(v) for v in b['inventory']['equipmentBuilds'].values())) for r, b in bots.items()}, 'weapon and gear builds')

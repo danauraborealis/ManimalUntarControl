@@ -438,6 +438,22 @@ internal sealed partial class UnPlayer
             case "taken":
                 foreach (var g in _raid.Bots.Values.Where(b => b.Owner && _raid.IsTaken(b.Owner, this))) Log($"taken by another {Describe(g)}");
                 break;
+            case "folder":
+                // folder: where the raid's quest items lie and what I'm looking at. folder take: press Take on what I'm looking at
+                foreach (var loot in _raid.World.QuestItemsList)
+                    Log($"quest item {loot.Item.StringTemplateId} at {loot.transform.position:F2} turned {loot.transform.eulerAngles:F0} {loot.gameObject.activeInHierarchy}");
+                foreach (var stash in UnityEngine.Object.FindObjectsOfType<EFT.Interactive.TriggerWithId>())
+                    if (stash.Id != null && stash.Id.StartsWith("untar_control")) Log($"stash {stash.Id} at {stash.transform.position:F2}");
+                Log($"looking at {_me.InteractableObject?.ToString() ?? "nothing"}, holding quest items: {string.Join(", ", _me.Profile.Inventory.GetPlayerItems(EFT.InventoryLogic.EPlayerItems.QuestItems).ToArray().Select(i => i.StringTemplateId))}");
+                foreach (var i in _me.Profile.Inventory.GetPlayerItems(EFT.InventoryLogic.EPlayerItems.QuestItems).ToArray()) Log($"carried {i.StringTemplateId} {i.Id} found in raid {i.SpawnedInSession}");
+                foreach (var step in _me._questController.Quests.GetConditional(new EFT.MongoID("b496634a1136bcd18ac9121b")).ProgressCheckers) Log($"rerouting {step.Key.id} {step.Key.GetIl2CppType().Name} {step.Value.CurrentValue} of {step.Key.value} done {step.Value.IsCompleted()}");
+                if (_me.InteractableObject != null)
+                    foreach (var offer in InteractionContextHelper.GetAvailableActions(_me.GetComponent<GamePlayerOwner>(), _me.InteractableObject).Actions)
+                    {
+                        Log($"offer {offer.Name} {offer.TargetName} {offer.Disabled}");
+                        if (a.Length > 1 && offer.Name.Equals(a[1], StringComparison.OrdinalIgnoreCase)) offer.Action.Invoke();
+                    }
+                break;
             case "tp":
                 Go(new Vector3(float.Parse(a[1]), float.Parse(a[2]), float.Parse(a[3])));
                 break;

@@ -26,6 +26,14 @@ public sealed class Season(ModData data, Characters characters, Headless headles
         "914d1a86-0305-4e7c-b9ab-913ca92c1233", "c2b1f531-0bb7-48f1-9ec8-9adf34f5260e"
     ];
 
+    // personnel files, tests and medical, season 1 to 2
+    private static readonly Dictionary<MongoId, MongoId> NewDocuments = new()
+    {
+        ["6a317b9692cfdcddcb02a58e"] = "6aede7f459cabf487f9259ad",
+        ["6a31828557705071410ca00e"] = "6aede7f7493dd60fdd6aec84",
+        ["6a3182dc6cd8de21cf0a3a7d"] = "6aede7f95a386fe500765966"
+    };
+
     // the map list hands out the shared maps, so a season player gets copies
     internal void ChangeMapList(LocationsGenerateAllResponse answer, MongoId session)
     {
@@ -44,11 +52,25 @@ public sealed class Season(ModData data, Characters characters, Headless headles
     {
         bool season = headless.IsSeason(session);
         containers.Sort(map, season);
+        if (withLoot && string.Equals(map.Id, "Icebreaker", StringComparison.OrdinalIgnoreCase)) UpdateDocuments(map);
         if (!season) return;
         _seasonRaids.AddOrUpdate(map, this);
         ChangeMap(map);
         if (withLoot && string.Equals(map.Id, "Woods", StringComparison.OrdinalIgnoreCase))
-            map.Loot = (map.Loot ?? []).Append(data.Load<SpawnpointTemplate>("woods-intel.json")).ToList();
+        {
+            // in one of the unit's two cars
+            var spots = data.Load<List<SpawnpointTemplate>>("woods-intel.json");
+            map.Loot = (map.Loot ?? []).Append(spots[Random.Shared.Next(spots.Count)]).ToList();
+        }
+    }
+
+    // the backport has season 2 documents for every map but this one
+    private static void UpdateDocuments(LocationBase map)
+    {
+        var items = (map.Loot ?? []).SelectMany(point => point.Items).ToList();
+        if (items.Any(item => NewDocuments.ContainsValue(item.Template))) return;
+        foreach (var item in items)
+            if (NewDocuments.TryGetValue(item.Template, out var now)) item.Template = now;
     }
 
     internal bool IsSeasonRaid(LocationBase map) => _seasonRaids.TryGetValue(map, out _);

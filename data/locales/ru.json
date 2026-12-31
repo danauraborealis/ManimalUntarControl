@@ -35,7 +35,7 @@
  "6b082d8218435408c90b9684 completePlayerMessage": "",
  "b496634a1136bcd18ac9121b name": "[UNTAR Control] Rerouting...",
  "b496634a1136bcd18ac9121b note": "",
- "b496634a1136bcd18ac9121b description": "One of our mobile units went quiet on Woods while scouting a new route. Bring back their intelligence reports. The last report puts them near the scav bunker by the ZB-014 exit. Clear the area while you are there, and leave my people alone.",
+ "b496634a1136bcd18ac9121b description": "One of our mobile units went quiet in the north of Woods while scouting a new route. They had two cars, near the scav radio tower and our old checkpoint. Search both and bring back their intelligence reports. Clear the area while you are there, and leave my people alone.",
  "b496634a1136bcd18ac9121b successMessageText": "That is what we needed. We can start planning around it.",
  "b496634a1136bcd18ac9121b failMessageText": "You fired on UNTAR. We start over, or not at all.",
  "b496634a1136bcd18ac9121b startedMessageText": "",
