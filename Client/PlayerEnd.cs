@@ -61,7 +61,12 @@ internal sealed class LocalEnd : PlayerEnd
 
     internal void Tick(float now)
     {
-        if (!_me || !_me.HealthController.IsAlive) return;
+        if (!_me) return;
+        if (!_me.HealthController.IsAlive)
+        {
+            _exits.Hold();
+            return;
+        }
         _parts.Run("radio", () => _radio.Tick(now));
         if (now < _nextTick) return;
         _nextTick = now + UnRaid.TickTime;
@@ -90,6 +95,7 @@ internal sealed class LocalEnd : PlayerEnd
     internal override void Proceed(ExfiltrationPoint exit) => exit.Proceed(_me);
 
     internal void Mark(ExitTimerPanel row) => _exits.Mark(row);
+    internal void SwapExits() => _exits.Swap();
 
     // a countdown or a car that is already paid for runs on
     internal bool MayLeave(ExfiltrationPoint exit, Player player)

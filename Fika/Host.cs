@@ -4,6 +4,7 @@ using Comfort.Common;
 using EFT;
 using EFT.Interactive;
 using Fika.Core.Main.Utils;
+using UnityEngine;
 using UntarControl.Client;
 
 namespace UntarControl.Fika;
@@ -25,8 +26,12 @@ internal sealed class FarEnd(int id) : PlayerEnd
 
     internal override void ShutExits(bool shut)
     {
+        // open already, so the rules broke down. he may be waiting for a soldier who never checks him now
+        if (!shut && !_shut && WaitsAt is { } exit) Proceed(exit);
         _shut = shut;
         _nextState = 0f;
+        // right away, nobody ticks this again after a breakdown
+        Tick(Time.time);
     }
 
     // again every few seconds, whoever reconnects has forgotten it
@@ -53,7 +58,7 @@ internal static class Host
             _raid = UnTicker.Raid;
             Players.Clear();
         }
-        if (_raid == null || !FikaBackendUtils.IsServer || FikaGlobals.NetworkManager?.CoopHandler?.HumanPlayers is not { } humans) return;
+        if (_raid == null || !FikaBackendUtils.IsServer || FikaGlobals.NetworkManager?.CoopHandler is not { HumanPlayers: { } humans } handler) return;
 
         foreach (var (id, joined) in Players.ToArray())
         {
@@ -63,6 +68,8 @@ internal static class Host
             if (joined.Player is not null) _raid.Remove(joined.Player);
             Plugin.Logger.LogInfo($"Player {id} is out of the raid.");
         }
+        // the player at this pc stays on that list after he extracted, alive and far above the map
+        if (Singleton<GameWorld>.Instance?.MainPlayer is { } me && handler.ExtractedPlayers.Contains(Link.IdOf(me))) _raid.Remove(me);
         foreach (var human in humans)
         {
             if (!human || human.IsYourPlayer || human.IsAI || human.Side == EPlayerSide.Savage || !human.HealthController.IsAlive || Players.ContainsKey(human.NetId)) continue;
@@ -77,6 +84,12 @@ internal static class Host
         if ((Message)packet.Message == Message.Padlock)
         {
             Locks.OpenFor(Link.Find(packet.Player), packet.Text);
+            return;
+        }
+        if (UnTicker.Raid == null && (Message)packet.Message == Message.MayLeave)
+        {
+            // the rules broke down, nobody is left to check him
+            Link.Send(Message.Proceed, packet.Player, text: packet.Text);
             return;
         }
         if (_raid == null || _raid != UnTicker.Raid || !Players.TryGetValue(packet.Player, out var from) || !from.Rules.IsHere) return;
