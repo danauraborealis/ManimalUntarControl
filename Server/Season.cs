@@ -51,10 +51,12 @@ public sealed class Season(ModData data, Characters characters, Headless headles
             map.Loot = (map.Loot ?? []).Append(data.Load<SpawnpointTemplate>("woods-intel.json")).ToList();
     }
 
+    internal bool IsSeasonRaid(LocationBase map) => _seasonRaids.TryGetValue(map, out _);
+
     // runs after the server wrote its own PMC odds, which are 85-100% hostile
     internal void MixPmcSquads(LocationBase map)
     {
-        if (_seasonRaids.TryGetValue(map, out _)) SetPmcOdds(map);
+        if (IsSeasonRaid(map)) SetPmcOdds(map);
     }
 
     private void SetPmcOdds(LocationBase map)

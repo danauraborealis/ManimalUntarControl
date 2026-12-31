@@ -52,7 +52,7 @@ public sealed class Texts(ModData data, LocaleTable locales) : IOnLoad
 
 // after the backport's own data, before the game controller checks the tables
 [Injectable(InjectionType.Singleton, typePriority: OnLoadOrder.Preload + 10)]
-public sealed class Loader(ISptLogger<Loader> log, ModData data, Season season, Characters characters, Perks perks, TraderPerks traderPerks, HideoutPerks hideoutPerks, Restarts restarts, Containers containers, BotTable bots, BotConfig botConfig, TemplateTable templates,
+public sealed class Loader(ISptLogger<Loader> log, ModData data, Season season, Characters characters, Perks perks, TraderPerks traderPerks, HideoutPerks hideoutPerks, Restarts restarts, Containers containers, FikaRules fika, BotTable bots, BotConfig botConfig, TemplateTable templates,
     TradersTable traders, ImageRouterService images) : IOnLoad
 {
     public Task OnLoadAsync(CancellationToken cancellationToken)
@@ -79,6 +79,7 @@ public sealed class Loader(ISptLogger<Loader> log, ModData data, Season season, 
             new ServicesPatch(), new BarterPatch(), new InsurancePricePatch(), new InsurancePayPatch(), new HideoutPatch(), new SkillGainPatch()
         })
             patch.Enable();
+        fika.Enable();
         log.Success($"[{BuildInfo.DisplayName}] {ModData.Roles.Length} soldier types, {data.Maps.Count} maps, {data.Quests.Count} quests, {boxes} UN container spots");
         return Task.CompletedTask;
     }

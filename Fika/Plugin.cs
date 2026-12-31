@@ -4,6 +4,7 @@ using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using CommonAssets.Scripts.ArtilleryShelling.Client;
 using Fika.Core.Main.Players;
+using Fika.Core.Main.Utils;
 using Fika.Core.Modding;
 using Fika.Core.Modding.Events;
 using HarmonyLib;
@@ -33,6 +34,7 @@ public sealed class Plugin : BasePlugin
             FikaEventDispatcher.SubscribeEvent<FikaNetworkManagerCreatedEvent>(e => Link.Open(e.Manager));
             AddComponent<Runner>();
         });
+        Patch("the reason for a refused raid", typeof(FikaBackendUtils), nameof(FikaBackendUtils.JoinMatch), after: new(typeof(Joining), nameof(Joining.After)));
         Patch("kills by other players", typeof(FikaPlayer), nameof(FikaPlayer.HandleDamagePacket), new(typeof(Hits), nameof(Hits.Before)), new(typeof(Hits), nameof(Hits.After)));
         Patch("modifiers on hits", typeof(ObservedPlayer), nameof(ObservedPlayer.ApplyShot), after: new(typeof(Hits), nameof(Hits.AfterShot)));
         Patch("voices on a headless", typeof(Client.Voice), nameof(Client.Voice.Say), new(typeof(Soldiers), nameof(Soldiers.BeforeSay)));

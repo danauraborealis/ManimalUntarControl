@@ -32,6 +32,7 @@ internal static class SeasonPatches
     internal static TraderPerks Traders;
     internal static HideoutPerks Hideout;
     internal static Restarts Restarts;
+    internal static FikaRules Fika;
 }
 
 [IgnoreAutoPatch]

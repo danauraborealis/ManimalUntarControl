@@ -36,6 +36,7 @@ public sealed class Headless(IServiceProvider services, Characters characters)
         _profiles.Value != null && Traverse.Create(_profiles.Value).Property("HeadlessProfiles").GetValue() is IEnumerable<SptProfile> profiles
         && profiles.Any(p => p.ProfileInfo?.ProfileId == session);
 
-    private static object Service(IServiceProvider services, string name) =>
-        AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(name)).FirstOrDefault(t => t != null) is { } type ? services.GetService(type) : null;
+    internal static Type Find(string name) => AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(name)).FirstOrDefault(t => t != null);
+
+    internal static object Service(IServiceProvider services, string name) => Find(name) is { } type ? services.GetService(type) : null;
 }
