@@ -63,7 +63,7 @@
   "quest": "58a8a89a1b1d444a393aa0b8",
   "phase": "success",
   "trader": "5935c25fb3acc3127c3d8cd9",
-  "level": 2,
+  "level": 3,
   "price": 539,
   "currency": "5696686a4bdc2da3298b456a",
   "items": [
@@ -160,6 +160,26 @@
    {
     "_id": "c58fd1faba0a635e9d3ba880",
     "_tpl": "590c657e86f77412b013051d",
+    "parentId": "hideout",
+    "slotId": "hideout",
+    "upd": {
+     "StackObjectsCount": 9999999,
+     "UnlimitedCount": true
+    }
+   }
+  ]
+ },
+ {
+  "quest": "6b14001f3b0cc59d6f029861",
+  "phase": "success",
+  "trader": "5935c25fb3acc3127c3d8cd9",
+  "level": 1,
+  "price": 535,
+  "currency": "5696686a4bdc2da3298b456a",
+  "items": [
+   {
+    "_id": "d9fc5d03050525149e75733d",
+    "_tpl": "637b6179104668754b72f8f5",
     "parentId": "hideout",
     "slotId": "hideout",
     "upd": {

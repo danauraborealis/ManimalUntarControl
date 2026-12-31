@@ -3467,7 +3467,7 @@
   "QuestName": "[UNTAR Control] Full Disclosure",
   "traderId": "5935c25fb3acc3127c3d8cd9",
   "location": "any",
-  "image": "/files/quest/icon/untar_hydra.jpg",
+  "image": "/files/quest/icon/untar_disclosure.jpg",
   "type": "PickUp",
   "isKey": false,
   "restartable": false,
@@ -4038,7 +4038,7 @@
      "isHidden": false,
      "isImportant": false,
      "target": "a231247ed2065fc305fa5f0d",
-     "value": 1893,
+     "value": 1800,
      "isEncoded": false,
      "findInRaid": false,
      "items": [
@@ -4046,7 +4046,7 @@
        "_id": "a231247ed2065fc305fa5f0d",
        "_tpl": "569668774bdc2da2298b4568",
        "upd": {
-        "StackObjectsCount": 1893
+        "StackObjectsCount": 1800
        }
       }
      ],
@@ -4122,7 +4122,7 @@
      "isHidden": false,
      "isImportant": false,
      "target": "84a492ccd83ae65dcccb97e7",
-     "loyaltyLevel": 2,
+     "loyaltyLevel": 3,
      "traderId": "5935c25fb3acc3127c3d8cd9",
      "items": [
       {
@@ -4508,7 +4508,7 @@
      "isHidden": false,
      "isImportant": false,
      "target": "0ad43d72f20b577e751fbb65",
-     "value": 1895,
+     "value": 1800,
      "isEncoded": false,
      "findInRaid": false,
      "items": [
@@ -4516,7 +4516,7 @@
        "_id": "0ad43d72f20b577e751fbb65",
        "_tpl": "569668774bdc2da2298b4568",
        "upd": {
-        "StackObjectsCount": 1895
+        "StackObjectsCount": 1800
        }
       }
      ],
@@ -4652,10 +4652,586 @@
   "declinePlayerMessage": "6b13fea5c23250c6adddf5af declinePlayerMessage",
   "completePlayerMessage": "6b13fea5c23250c6adddf5af completePlayerMessage"
  },
+ "6b14001f3b0cc59d6f029861": {
+  "_id": "6b14001f3b0cc59d6f029861",
+  "QuestName": "[UNTAR Control] Radio Silence",
+  "traderId": "5935c25fb3acc3127c3d8cd9",
+  "location": "any",
+  "image": "/files/quest/icon/UC2.jpg",
+  "type": "Completion",
+  "isKey": false,
+  "restartable": false,
+  "instantComplete": false,
+  "secretQuest": false,
+  "notDisplayedQuest": false,
+  "canShowNotificationsInGame": true,
+  "isStoryQuest": false,
+  "side": "Pmc",
+  "status": 0,
+  "conditions": {
+   "AvailableForStart": [
+    {
+     "index": 0,
+     "dynamicLocale": false,
+     "visibilityConditions": [],
+     "globalQuestCounterId": "",
+     "parentId": "",
+     "props": {
+      "index": 0,
+      "dynamicLocale": false,
+      "visibilityConditions": [],
+      "globalQuestCounterId": "",
+      "parentId": ""
+     },
+     "id": "479d6f4fb80bb39fbf33a096",
+     "target": "6b13fea5c23250c6adddf5af",
+     "status": [
+      4
+     ],
+     "availableAfter": 0,
+     "dispersion": 0,
+     "isFinisher": false,
+     "conditionType": "Quest"
+    }
+   ],
+   "AvailableForFinish": [
+    {
+     "index": 0,
+     "dynamicLocale": false,
+     "visibilityConditions": [],
+     "globalQuestCounterId": "",
+     "parentId": "",
+     "props": {
+      "index": 0,
+      "dynamicLocale": false,
+      "visibilityConditions": [],
+      "globalQuestCounterId": "",
+      "parentId": ""
+     },
+     "id": "585d018986bebae2363b6559",
+     "target": [
+      "5ac78a9b86f7741cca0bbd8d"
+     ],
+     "value": 1,
+     "plantTime": 15,
+     "zoneIds": [
+      "untar_control_pk08_streets_cardinal"
+     ],
+     "conditionType": "PlaceBeacon"
+    },
+    {
+     "index": 1,
+     "dynamicLocale": false,
+     "visibilityConditions": [],
+     "globalQuestCounterId": "",
+     "parentId": "",
+     "props": {
+      "index": 1,
+      "dynamicLocale": false,
+      "visibilityConditions": [],
+      "globalQuestCounterId": "",
+      "parentId": ""
+     },
+     "id": "3531d05126b2a6dccad48a60",
+     "target": [
+      "5ac78a9b86f7741cca0bbd8d"
+     ],
+     "value": 1,
+     "plantTime": 15,
+     "zoneIds": [
+      "untar_control_pk08_streets_razvedchikov"
+     ],
+     "conditionType": "PlaceBeacon"
+    },
+    {
+     "index": 2,
+     "dynamicLocale": false,
+     "visibilityConditions": [],
+     "globalQuestCounterId": "",
+     "parentId": "",
+     "props": {
+      "index": 2,
+      "dynamicLocale": false,
+      "visibilityConditions": [],
+      "globalQuestCounterId": "",
+      "parentId": ""
+     },
+     "id": "cfdf1f60b9730f12f91f710b",
+     "target": [
+      "5ac78a9b86f7741cca0bbd8d"
+     ],
+     "value": 1,
+     "plantTime": 15,
+     "zoneIds": [
+      "untar_control_pk08_interchange_ultra"
+     ],
+     "conditionType": "PlaceBeacon"
+    },
+    {
+     "index": 3,
+     "dynamicLocale": false,
+     "visibilityConditions": [],
+     "globalQuestCounterId": "",
+     "parentId": "",
+     "props": {
+      "index": 3,
+      "dynamicLocale": false,
+      "visibilityConditions": [],
+      "globalQuestCounterId": "",
+      "parentId": ""
+     },
+     "id": "4d735b2f2806c90fe6f5b94b",
+     "target": [
+      "5ac78a9b86f7741cca0bbd8d"
+     ],
+     "value": 1,
+     "plantTime": 15,
+     "zoneIds": [
+      "untar_control_pk08_customs_road"
+     ],
+     "conditionType": "PlaceBeacon"
+    },
+    {
+     "index": 4,
+     "dynamicLocale": false,
+     "visibilityConditions": [],
+     "globalQuestCounterId": "",
+     "parentId": "",
+     "props": {
+      "index": 4,
+      "dynamicLocale": false,
+      "visibilityConditions": [],
+      "globalQuestCounterId": "",
+      "parentId": ""
+     },
+     "id": "cf1a39a032a8113047281592",
+     "target": [
+      "5ac78a9b86f7741cca0bbd8d"
+     ],
+     "value": 1,
+     "plantTime": 15,
+     "zoneIds": [
+      "untar_control_pk08_customs_lab"
+     ],
+     "conditionType": "PlaceBeacon"
+    }
+   ],
+   "Fail": [],
+   "AutoStart": []
+  },
+  "rewards": {
+   "Started": [],
+   "Success": [
+    {
+     "id": "7a00935ed5b3d793f601db8f",
+     "type": "Experience",
+     "unknown": false,
+     "availableInGameEditions": [],
+     "gameMode": [],
+     "illustrationConfig": {
+      "image": "",
+      "bigImage": "",
+      "isBigImage": false
+     },
+     "isHidden": false,
+     "isImportant": false,
+     "value": 40000
+    },
+    {
+     "id": "4a7604c1325adac0cf01842b",
+     "type": "Item",
+     "unknown": false,
+     "availableInGameEditions": [],
+     "gameMode": [],
+     "illustrationConfig": {
+      "image": "",
+      "bigImage": "",
+      "isBigImage": false
+     },
+     "isHidden": false,
+     "isImportant": false,
+     "target": "a005353f8f0604319a026ead",
+     "value": 1500,
+     "isEncoded": false,
+     "findInRaid": false,
+     "items": [
+      {
+       "_id": "a005353f8f0604319a026ead",
+       "_tpl": "569668774bdc2da2298b4568",
+       "upd": {
+        "StackObjectsCount": 1500
+       }
+      }
+     ],
+     "isDeliverByMail": true
+    },
+    {
+     "id": "5c81624392818e520ef12f6d",
+     "type": "Item",
+     "unknown": false,
+     "availableInGameEditions": [],
+     "gameMode": [],
+     "illustrationConfig": {
+      "image": "",
+      "bigImage": "",
+      "isBigImage": false
+     },
+     "isHidden": false,
+     "isImportant": false,
+     "target": "ca65add36abdf94ea4a1ce4c",
+     "value": 1,
+     "isEncoded": false,
+     "findInRaid": true,
+     "items": [
+      {
+       "_id": "ca65add36abdf94ea4a1ce4c",
+       "_tpl": "6ae9b09047721861e7031565",
+       "upd": {
+        "FireMode": {
+         "FireMode": "single"
+        },
+        "Repairable": {
+         "Durability": 100,
+         "MaxDurability": 100
+        }
+       }
+      },
+      {
+       "_id": "feb22a70d14958d81e993b66",
+       "_tpl": "61840bedd92c473c77021635",
+       "parentId": "ca65add36abdf94ea4a1ce4c",
+       "slotId": "mod_magazine"
+      },
+      {
+       "_id": "3b750b3c2979326e03544724",
+       "_tpl": "6ae9b318b78a889b6a09e4f6",
+       "parentId": "ca65add36abdf94ea4a1ce4c",
+       "slotId": "mod_reciever"
+      },
+      {
+       "_id": "d902468f0726b801d63cc180",
+       "_tpl": "6ae9b395b78a889b6a09e4fa",
+       "parentId": "3b750b3c2979326e03544724",
+       "slotId": "mod_bipod"
+      },
+      {
+       "_id": "ad645b9e93ff01f36177c577",
+       "_tpl": "6ae9b384d72a0b881d0da859",
+       "parentId": "ca65add36abdf94ea4a1ce4c",
+       "slotId": "mod_stock"
+      },
+      {
+       "_id": "4fd77e8bde4f9f166176d76c",
+       "_tpl": "6ae9b3584bec7b6085007306",
+       "parentId": "ca65add36abdf94ea4a1ce4c",
+       "slotId": "mod_barrel"
+      }
+     ],
+     "isDeliverByMail": true
+    },
+    {
+     "id": "2e85e5a1332532fcb11403f2",
+     "type": "Item",
+     "unknown": false,
+     "availableInGameEditions": [],
+     "gameMode": [],
+     "illustrationConfig": {
+      "image": "",
+      "bigImage": "",
+      "isBigImage": false
+     },
+     "isHidden": false,
+     "isImportant": false,
+     "target": "a39cf47acb0b49cd000a54ae",
+     "value": 1,
+     "isEncoded": false,
+     "findInRaid": true,
+     "items": [
+      {
+       "_id": "a39cf47acb0b49cd000a54ae",
+       "_tpl": "61840bedd92c473c77021635",
+       "upd": {
+        "StackObjectsCount": 1
+       }
+      }
+     ],
+     "isDeliverByMail": true
+    },
+    {
+     "id": "cfec663dc68ea4374adea193",
+     "type": "Item",
+     "unknown": false,
+     "availableInGameEditions": [],
+     "gameMode": [],
+     "illustrationConfig": {
+      "image": "",
+      "bigImage": "",
+      "isBigImage": false
+     },
+     "isHidden": false,
+     "isImportant": false,
+     "target": "980a3663b9abbe008af2e29f",
+     "value": 1,
+     "isEncoded": false,
+     "findInRaid": true,
+     "items": [
+      {
+       "_id": "980a3663b9abbe008af2e29f",
+       "_tpl": "61840bedd92c473c77021635",
+       "upd": {
+        "StackObjectsCount": 1
+       }
+      }
+     ],
+     "isDeliverByMail": true
+    },
+    {
+     "id": "0386a2819f7b928ce922cdb3",
+     "type": "Item",
+     "unknown": false,
+     "availableInGameEditions": [],
+     "gameMode": [],
+     "illustrationConfig": {
+      "image": "",
+      "bigImage": "",
+      "isBigImage": false
+     },
+     "isHidden": false,
+     "isImportant": false,
+     "target": "1936b9ad31898a30f9a1ffdd",
+     "value": 1,
+     "isEncoded": false,
+     "findInRaid": true,
+     "items": [
+      {
+       "_id": "1936b9ad31898a30f9a1ffdd",
+       "_tpl": "61840bedd92c473c77021635",
+       "upd": {
+        "StackObjectsCount": 1
+       }
+      }
+     ],
+     "isDeliverByMail": true
+    },
+    {
+     "id": "b889f781e6a20b5405866fa5",
+     "type": "Item",
+     "unknown": false,
+     "availableInGameEditions": [],
+     "gameMode": [],
+     "illustrationConfig": {
+      "image": "",
+      "bigImage": "",
+      "isBigImage": false
+     },
+     "isHidden": false,
+     "isImportant": false,
+     "target": "5d88e37392683719acff1e8d",
+     "value": 1,
+     "isEncoded": false,
+     "findInRaid": true,
+     "items": [
+      {
+       "_id": "5d88e37392683719acff1e8d",
+       "_tpl": "657024e3c5d7d4cb4d07856a",
+       "upd": {
+        "StackObjectsCount": 1
+       }
+      },
+      {
+       "_id": "b51f7010346f02556729a36c",
+       "_tpl": "54527ac44bdc2d36668b4567",
+       "parentId": "5d88e37392683719acff1e8d",
+       "slotId": "cartridges",
+       "upd": {
+        "StackObjectsCount": 50
+       }
+      }
+     ],
+     "isDeliverByMail": true
+    },
+    {
+     "id": "717eec01bc097de9befdb2cd",
+     "type": "Item",
+     "unknown": false,
+     "availableInGameEditions": [],
+     "gameMode": [],
+     "illustrationConfig": {
+      "image": "",
+      "bigImage": "",
+      "isBigImage": false
+     },
+     "isHidden": false,
+     "isImportant": false,
+     "target": "8fb419f8b19609ca873a8ebe",
+     "value": 1,
+     "isEncoded": false,
+     "findInRaid": true,
+     "items": [
+      {
+       "_id": "8fb419f8b19609ca873a8ebe",
+       "_tpl": "657024e3c5d7d4cb4d07856a",
+       "upd": {
+        "StackObjectsCount": 1
+       }
+      },
+      {
+       "_id": "836882e099e651fd2ac59cc1",
+       "_tpl": "54527ac44bdc2d36668b4567",
+       "parentId": "8fb419f8b19609ca873a8ebe",
+       "slotId": "cartridges",
+       "upd": {
+        "StackObjectsCount": 50
+       }
+      }
+     ],
+     "isDeliverByMail": true
+    },
+    {
+     "id": "921044cae7b8d7d5234540f0",
+     "type": "Item",
+     "unknown": false,
+     "availableInGameEditions": [],
+     "gameMode": [],
+     "illustrationConfig": {
+      "image": "",
+      "bigImage": "",
+      "isBigImage": false
+     },
+     "isHidden": false,
+     "isImportant": false,
+     "target": "794f886e550b356b62e5dcd0",
+     "value": 1,
+     "isEncoded": false,
+     "findInRaid": true,
+     "items": [
+      {
+       "_id": "794f886e550b356b62e5dcd0",
+       "_tpl": "59fb016586f7746d0d4b423a",
+       "upd": {
+        "StackObjectsCount": 1
+       }
+      }
+     ],
+     "isDeliverByMail": true
+    },
+    {
+     "id": "c26dbd23f5d79e095fde0042",
+     "type": "AssortmentUnlock",
+     "unknown": false,
+     "availableInGameEditions": [],
+     "gameMode": [],
+     "illustrationConfig": {
+      "image": "",
+      "bigImage": "",
+      "isBigImage": false
+     },
+     "isHidden": false,
+     "isImportant": false,
+     "target": "d9fc5d03050525149e75733d",
+     "loyaltyLevel": 1,
+     "traderId": "5935c25fb3acc3127c3d8cd9",
+     "items": [
+      {
+       "_id": "d9fc5d03050525149e75733d",
+       "_tpl": "637b6179104668754b72f8f5"
+      }
+     ]
+    },
+    {
+     "id": "540d78eca1af6d178d0b5033",
+     "type": "AssortmentUnlock",
+     "unknown": false,
+     "availableInGameEditions": [],
+     "gameMode": [],
+     "illustrationConfig": {
+      "image": "",
+      "bigImage": "",
+      "isBigImage": false
+     },
+     "isHidden": false,
+     "isImportant": false,
+     "target": "84a492ccd83ae65dcccb97e7",
+     "loyaltyLevel": 3,
+     "traderId": "5935c25fb3acc3127c3d8cd9",
+     "items": [
+      {
+       "_id": "84a492ccd83ae65dcccb97e7",
+       "_tpl": "6ae9b09047721861e7031565",
+       "upd": {
+        "FireMode": {
+         "FireMode": "single"
+        },
+        "Repairable": {
+         "Durability": 100,
+         "MaxDurability": 100
+        }
+       }
+      },
+      {
+       "_id": "e92e15d67d56d22adc169ec6",
+       "_tpl": "61840bedd92c473c77021635",
+       "parentId": "84a492ccd83ae65dcccb97e7",
+       "slotId": "mod_magazine"
+      },
+      {
+       "_id": "d9ae12279f0d70561ef2f03a",
+       "_tpl": "6ae9b318b78a889b6a09e4f6",
+       "parentId": "84a492ccd83ae65dcccb97e7",
+       "slotId": "mod_reciever"
+      },
+      {
+       "_id": "81fbfc28985a0fea6b957ee9",
+       "_tpl": "6ae9b395b78a889b6a09e4fa",
+       "parentId": "d9ae12279f0d70561ef2f03a",
+       "slotId": "mod_bipod"
+      },
+      {
+       "_id": "5aea4891b4d040f7f823346a",
+       "_tpl": "6ae9b384d72a0b881d0da859",
+       "parentId": "84a492ccd83ae65dcccb97e7",
+       "slotId": "mod_stock"
+      },
+      {
+       "_id": "fda5e0166b268180dd7c6ecd",
+       "_tpl": "6ae9b3584bec7b6085007306",
+       "parentId": "84a492ccd83ae65dcccb97e7",
+       "slotId": "mod_barrel"
+      }
+     ]
+    }
+   ],
+   "Fail": []
+  },
+  "acceptanceAndFinishingSource": "eft",
+  "progressSource": "eft",
+  "rankingModes": [],
+  "gameModes": [],
+  "arenaLocations": [],
+  "notes": {
+   "Started": null,
+   "Success": null,
+   "Fail": null
+  },
+  "inBufferZoneOnly": false,
+  "icon": "",
+  "tierAccessory": 0,
+  "rewardsInfo": [],
+  "name": "6b14001f3b0cc59d6f029861 name",
+  "note": "6b14001f3b0cc59d6f029861 note",
+  "description": "6b14001f3b0cc59d6f029861 description",
+  "successMessageText": "6b14001f3b0cc59d6f029861 successMessageText",
+  "failMessageText": "6b14001f3b0cc59d6f029861 failMessageText",
+  "startedMessageText": "6b14001f3b0cc59d6f029861 startedMessageText",
+  "changeQuestMessageText": "6b14001f3b0cc59d6f029861 changeQuestMessageText",
+  "acceptPlayerMessage": "6b14001f3b0cc59d6f029861 acceptPlayerMessage",
+  "declinePlayerMessage": "6b14001f3b0cc59d6f029861 declinePlayerMessage",
+  "completePlayerMessage": "6b14001f3b0cc59d6f029861 completePlayerMessage"
+ },
  "502ea89631fdd39335da4828": {
   "_id": "502ea89631fdd39335da4828",
   "QuestName": "[UNTAR Control] In and Out",
-  "traderId": "5935c25fb3acc3127c3d8cd9",
+  "traderId": "58330581ace78e27b8b10cee",
   "location": "5704e5fad2720bc05b8b4567",
   "image": "/files/quest/icon/untar_in_and_out.jpg",
   "type": "Completion",
@@ -4784,7 +5360,8 @@
         "id": "638b876a1340199d33522b35",
         "dynamicLocale": false,
         "status": [
-         "Transit"
+         "Survived",
+         "Runner"
         ],
         "conditionType": "ExitStatus"
        },
@@ -4799,7 +5376,7 @@
        {
         "id": "672960f99f51ed5c60a8e90b",
         "dynamicLocale": false,
-        "exitName": "REZ_TRANSIT_19",
+        "exitName": "reserve_secret_minefield",
         "conditionType": "ExitName"
        }
       ]

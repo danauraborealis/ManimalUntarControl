@@ -439,7 +439,8 @@ wiki_text['ScavRole/UNTAR'] = 'UNTAR'
 quests.update(wiki_quests)
 for lang in list(locales):
     locales[lang].update(wiki_text)
-locales['ru']['6b13fea5c23250c6adddf5af name'] = load(BACKPORT + '/SPT_Data/database/locales/global/ru.json')['6b13fea5c23250c6adddf5af name']
+for name in ('6b13fea5c23250c6adddf5af name', '6b14001f3b0cc59d6f029861 name'):
+    locales['ru'][name] = load(BACKPORT + '/SPT_Data/database/locales/global/ru.json')[name].replace('EUXWXV', 'UNTAR')  # their typo
 save('quests.json', quests)
 for lang, t in locales.items():
     save(f'locales/{lang}.json', t)
@@ -454,15 +455,20 @@ offers = []
 for qid, q in quests.items():
     for phase, rewards in q['rewards'].items():
         for r in rewards:
-            if r['type'] != 'AssortmentUnlock':
+            if r['type'] not in ('AssortmentUnlock', 'Item'):
                 continue
+            unlock = r['type'] == 'AssortmentUnlock'
             tpl = r['items'][0]['_tpl']
             if tpl == famas[0]['_tpl']:
-                ids = {x['_id']: mid('offer/famas/' + x['_id']) for x in famas}
+                ids = {x['_id']: mid(('offer' if unlock else qid) + '/famas/' + x['_id']) for x in famas}
                 ids[famas[0]['_id']] = r['target']
                 r['items'] = [{**x, '_id': ids[x['_id']], **({'parentId': ids[x['parentId']]} if 'parentId' in x else {})} for x in famas]
+            if not unlock:
+                continue
             # the client looks the offer up by the reward's own item id
             r['traderId'] = PEACEKEEPER
+            if any(o['items'][0]['_id'] == r['target'] for o in offers):
+                continue
             stock = copy.deepcopy(r['items'])
             stock[0].update(parentId='hideout', slotId='hideout', upd={'StackObjectsCount': 9999999, 'UnlimitedCount': True})
             cost = sum(prices.get(x['_tpl'], 0) for x in stock) / prices[DOLLAR]

@@ -454,6 +454,34 @@ internal sealed partial class UnPlayer
                         if (a.Length > 1 && offer.Name.Equals(a[1], StringComparison.OrdinalIgnoreCase)) offer.Action.Invoke();
                     }
                 break;
+            case "act":
+                // act [name]: what the screen offers me, and press one of them
+                Log($"in zone {(_me.PlaceItemZone ? _me.PlaceItemZone.Id : "none")}, marker fits {_me.AllowToPlantBeacon}, at {_me.Position:F2}");
+                if (_me.GetComponent<GamePlayerOwner>().AvailableInteractionState.Value is { } shown)
+                    foreach (var offer in shown.Actions.ToArray())
+                    {
+                        Log($"offer {offer.Name} {offer.TargetName} {offer.Disabled}");
+                        if (a.Length > 1 && offer.Name.Contains(a[1], StringComparison.OrdinalIgnoreCase)) offer.Action.Invoke();
+                    }
+                break;
+            case "steps":
+                // steps <quest id>: how far each step of it is
+                foreach (var step in _me._questController.Quests.GetConditional(new EFT.MongoID(a[1])).ProgressCheckers) Log($"step {step.Key.id} {step.Key.GetIl2CppType().Name} {step.Value.CurrentValue} of {step.Key.value} done {step.Value.IsCompleted()}");
+                break;
+            case "secret":
+                // secret [go|map]: exits you have to find first
+                foreach (var hidden in _raid.World.ExfiltrationController.SecretExfiltrationPoints)
+                {
+                    Log($"secret exit {hidden.Settings.Name} {hidden.Status} open to me {hidden.InfiltrationMatch(_me)} item {hidden.Settings.Id} given {hidden.ItemTransferred} time {hidden.Settings.ExfiltrationTime} at {hidden.transform.position:F2}");
+                    if (a.Length > 1 && a[1] == "go") Go(hidden.transform.position);
+                    if (a.Length < 2 || a[1] != "map") continue;
+                    // its map can't be carried in, so put one in my bag and do what picking it up does
+                    var map = Singleton<ItemFactory>.Instance.CreateItem(EFT.MongoID.Generate().ToString(), hidden.Settings.Id.ToString(), null);
+                    var bag = _me.Inventory.Equipment.GetSlot(EFT.InventoryLogic.EquipmentSlot.Backpack).ContainedItem.Cast<EFT.InventoryLogic.CompoundItem>();
+                    Log($"map in the bag {bag.Grids[0].AddAnywhere(map, EFT.InventoryLogic.EErrorHandlingType.Ignore).Succeeded}");
+                    hidden.ExternalDiscoverOfPoint(false);
+                }
+                break;
             case "tp":
                 Go(new Vector3(float.Parse(a[1]), float.Parse(a[2]), float.Parse(a[3])));
                 break;
