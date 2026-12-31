@@ -104,12 +104,25 @@ internal sealed class UnExits
         }
     }
 
+    // these are only shut for the player here. swaps in what they are for everyone else, and back the second time
+    internal void Swap()
+    {
+        foreach (var exit in _exits)
+            if (exit && _before.TryGetValue(exit.Pointer, out var status)) (_before[exit.Pointer], exit._status) = (exit._status, status);
+    }
+
     // the raid can open one by itself later, a car or a timed gate
     internal void Hold()
     {
         if (!_closed) return;
         foreach (var exit in _exits)
-            if (exit && exit.Status != EExfiltrationStatus.NotPresent) Close(exit);
+        {
+            if (!exit || exit.Status == EExfiltrationStatus.NotPresent) continue;
+            // someone else is leaving with the car, it wont be there anymore
+            bool leaves = exit.Status == EExfiltrationStatus.Countdown && !exit.Reusable;
+            Close(exit);
+            if (leaves) _before[exit.Pointer] = EExfiltrationStatus.NotPresent;
+        }
     }
 
     private void Close(ExfiltrationPoint exit)

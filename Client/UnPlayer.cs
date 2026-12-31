@@ -62,8 +62,8 @@ internal sealed partial class UnPlayer
 
     internal void Forgive()
     {
-        SetSquads(false);
         End.ShutExits(false);
+        SetSquads(false);
     }
 
     // out of the raid, but the others play on: nobody stands around waiting for him

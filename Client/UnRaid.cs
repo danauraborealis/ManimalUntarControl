@@ -220,6 +220,8 @@ internal sealed class UnRaid : IDisposable
     {
         var player = killer?.TryCast<Player>();
         if (!Plugin.Avengers.Value || !player || _wanted.Contains(player) || IsSoldier(player)) return;
+        // a soldier can bleed out after the player who shot him has left
+        if (!player.IsAI && RulesOf(player) == null) return;
         _wanted.Add(player);
         Plugin.Logger.LogInfo($"{(player.IsAI ? player.Profile.Info.Settings.Role.ToString() : "A player")} killed a UN soldier.");
     }

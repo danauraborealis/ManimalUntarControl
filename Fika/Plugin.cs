@@ -7,6 +7,7 @@ using Fika.Core.Main.Players;
 using Fika.Core.Main.Utils;
 using Fika.Core.Modding;
 using Fika.Core.Modding.Events;
+using Fika.Core.Networking.Packets.World;
 using HarmonyLib;
 using UnityEngine;
 using UntarControl.Client;
@@ -35,6 +36,7 @@ public sealed class Plugin : BasePlugin
             AddComponent<Runner>();
         });
         Patch("the reason for a refused raid", typeof(FikaBackendUtils), nameof(FikaBackendUtils.JoinMatch), after: new(typeof(Joining), nameof(Joining.After)));
+        Patch("exits after a reconnect", typeof(RequestSubPackets.ExfiltrationRequest), nameof(RequestSubPackets.ExfiltrationRequest.HandleRequest), new(typeof(Rejoining), nameof(Rejoining.Swap)), new(typeof(Rejoining), nameof(Rejoining.Swap)));
         Patch("kills by other players", typeof(FikaPlayer), nameof(FikaPlayer.HandleDamagePacket), new(typeof(Hits), nameof(Hits.Before)), new(typeof(Hits), nameof(Hits.After)));
         Patch("modifiers on hits", typeof(ObservedPlayer), nameof(ObservedPlayer.ApplyShot), after: new(typeof(Hits), nameof(Hits.AfterShot)));
         Patch("voices on a headless", typeof(Client.Voice), nameof(Client.Voice.Say), new(typeof(Soldiers), nameof(Soldiers.BeforeSay)));
