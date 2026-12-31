@@ -1,5 +1,6 @@
 {
   "hostilePmcSquadsPercent": 50,
   "scaleUnSpawnChance": 1.0,
-  "deadlineWipes": true
+  "deadlineWipes": true,
+  "fleaFuelTanks": [50, 25, 20, 15, 12, 10]
 }

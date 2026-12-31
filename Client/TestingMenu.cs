@@ -83,6 +83,8 @@ public sealed class MenuTest(IntPtr pointer) : MonoBehaviour(pointer)
             else if (what != "") now.Happened(what);
             return;
         }
+        if (a[0] == "shot") { ScreenCapture.CaptureScreenshot(what); return; }
+        if (a[0] == "flea") { Flea(what.Split(' ')); return; }
         if (a[0] == "luck") { RaidPerks.Luck = float.Parse(what); return; }
         if (a[0] == "repair")
         {
@@ -112,7 +114,7 @@ public sealed class MenuTest(IntPtr pointer) : MonoBehaviour(pointer)
             foreach (var g in FindObjectsOfType<UnityEngine.UI.Graphic>().Where(g => g && g.isActiveAndEnabled && PathOf(g.transform).Contains(what, StringComparison.OrdinalIgnoreCase)))
             {
                 string shows = g.TryCast<UnityEngine.UI.Image>()?.sprite?.name ?? g.TryCast<UnityEngine.UI.RawImage>()?.texture?.name;
-                if (shows != null) Plugin.Logger.LogInfo($"[menu] {PathOf(g.transform)} {g.GetIl2CppType().Name} '{shows}' {g.rectTransform.rect.size}");
+                if (!g.TryCast<TMP_Text>()) Plugin.Logger.LogInfo($"[menu] {PathOf(g.transform)} {g.GetIl2CppType().Name} '{shows}' {g.rectTransform.rect.size} {ColorUtility.ToHtmlStringRGBA(g.color)} {g.material?.shader?.name}");
             }
             return;
         }
@@ -139,6 +141,34 @@ public sealed class MenuTest(IntPtr pointer) : MonoBehaviour(pointer)
             bool done = ExecuteEvents.Execute(found[0].Behaviour.gameObject, data, ExecuteEvents.pointerClickHandler);
             Plugin.Logger.LogInfo($"[menu] pressed {found[0].Path} '{found[0].Text}' {done}, {found.Length} matched");
         }
+    }
+
+    // flea | flea pick <template> | flea price <euros> | flea market <roubles> | flea item <template>
+    private static void Flea(string[] a)
+    {
+        var fair = ItemUiContext.Instance.Session.RagFair;
+        var now = EFT.UI.Ragfair.RagFair.Settings;
+        var window = FindObjectsOfType<EFT.UI.Ragfair.AddOfferWindow>().FirstOrDefault(w => w && w.isActiveAndEnabled);
+        if (a[0] == "pick")
+            foreach (var item in EFT.InventoryLogic.ItemExtensions.GetAllItems(window._inventoryController.Inventory.Stash).ToArray())
+                if (item.StringTemplateId == a[1]) { window._offerContext.SelectItem(item); break; }
+        if (a[0] == "price") foreach (var row in window._dynamicRequirementViews) row.SetValue(a[1]);
+        if (a[0] == "item")
+        {
+            bool shut = fair.IsCategoryOrItemLockedByLevelRecursive(a[1], out int level);
+            Plugin.Logger.LogInfo($"[menu] {EFT.LocalizationExtensions.Localized(a[1] + " Name", null)} locked {shut} level {level} '{(shut ? EFT.UI.Ragfair.RagFair.GetLocalizedLevelLockHint(level) : "")}'");
+        }
+        if (a[0] == "hint")
+            foreach (var item in EFT.InventoryLogic.ItemExtensions.GetAllItems(window._inventoryController.Inventory.Stash).ToArray())
+                if (item.StringTemplateId == a[1]) { Plugin.Logger.LogInfo($"[menu] {a[1]} locked {window._offerContext.IsLockedByLevel(item, out string why)} '{why}'"); break; }
+        if (a[0] == "info")
+        {
+            var view = FindObjectsOfType<EFT.UI.DragAndDrop.ItemView>().First(v => v && v.isActiveAndEnabled && v.Item?.StringTemplateId == a[1]);
+            ItemUiContext.Instance.Inspect(view.ItemContext, null);
+        }
+        if (a[0] == "market") window.PricesPanelOnOnPriceClick(float.Parse(a[1]));
+        Plugin.Logger.LogInfo($"[menu] flea on {SeasonFlea.On} closed {SeasonFlea.Closed} status {fair.Status} tax {now.communityItemTax}/{now.communityRequirementTax} level {now.minUserLevel} by category {now.RagfairMinUserLevelByCategory} offers {fair.MyOffersCount}/{fair.MaxOffersCount} text '{fair.GetRawStatusDescription()}'");
+        if (window) Plugin.Logger.LogInfo($"[menu] offer rows {string.Join(",", window._requirementViews.Select(r => $"{r.CurrencyType}:{r.gameObject.activeSelf}:{r._quantity}"))} {window._estimatedRequirementsPrice.text} fee '{window._taxPrice.text}' can add {window._addOfferButton.Interactable}");
     }
 
     private static string PathOf(Transform at)

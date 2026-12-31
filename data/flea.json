@@ -1,0 +1,44 @@
+[
+ {
+  "quest": "6b082d8218435408c90b9684",
+  "offers": 1,
+  "commission": 15,
+  "letterHours": 24,
+  "itemLevel": 15
+ },
+ {
+  "quest": "e609111059d8803632105678",
+  "offers": 2,
+  "commission": 12,
+  "letterHours": 32,
+  "itemLevel": 20
+ },
+ {
+  "quest": "7285c8f7fb66f1fea64eb7a9",
+  "offers": 2,
+  "commission": 10,
+  "letterHours": 48,
+  "itemLevel": 25
+ },
+ {
+  "quest": "7570542adeb4b3041641adaa",
+  "offers": 3,
+  "commission": 8,
+  "letterHours": 60,
+  "itemLevel": 30
+ },
+ {
+  "quest": "690fea666349523107da803b",
+  "offers": 3,
+  "commission": 6,
+  "letterHours": 72,
+  "itemLevel": 35
+ },
+ {
+  "quest": "33ac5732d994fedec9448363",
+  "offers": 4,
+  "commission": 3,
+  "letterHours": 72,
+  "itemLevel": 79
+ }
+]

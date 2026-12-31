@@ -40,6 +40,8 @@ public sealed class Texts(ModData data, LocaleTable locales) : IOnLoad
             {
                 foreach (var (key, text) in data.Load<Dictionary<string, string>>("locales/" + language + ".json"))
                     texts[key] = text;
+                // the backport only has it in english and russian
+                texts.TryAdd("ragfair/LockedByQuest", "You will be able to purchase other players' listings and put up your own once you have completed the task.");
                 // nothing here is player versus player
                 foreach (string key in new[] { "CharacterSelection/Title/Seasonal", "EGameMode/PvpSeason" })
                     if (texts.TryGetValue(key, out string mode)) texts[key] = mode.Replace("PvP", "PvE").Replace("PVP", "PVE");
@@ -52,12 +54,13 @@ public sealed class Texts(ModData data, LocaleTable locales) : IOnLoad
 
 // after the backport's own data, before the game controller checks the tables
 [Injectable(InjectionType.Singleton, typePriority: OnLoadOrder.Preload + 10)]
-public sealed class Loader(ISptLogger<Loader> log, ModData data, Season season, Characters characters, Perks perks, TraderPerks traderPerks, HideoutPerks hideoutPerks, Restarts restarts, Containers containers, FikaRules fika, BotTable bots, BotConfig botConfig, TemplateTable templates,
+public sealed class Loader(ISptLogger<Loader> log, ModData data, Season season, Characters characters, Perks perks, TraderPerks traderPerks, HideoutPerks hideoutPerks, Restarts restarts, Containers containers, FikaRules fika, Flea flea, BotTable bots, BotConfig botConfig, TemplateTable templates,
     TradersTable traders, ImageRouterService images) : IOnLoad
 {
     public Task OnLoadAsync(CancellationToken cancellationToken)
     {
         AddSoldiers();
+        flea.SetTanks();
         foreach (var (id, quest) in data.Quests)
             templates.Quests.TryAdd(id, quest);
         AddPictures();
@@ -71,12 +74,15 @@ public sealed class Loader(ISptLogger<Loader> log, ModData data, Season season, 
         SeasonPatches.Traders = traderPerks;
         SeasonPatches.Hideout = hideoutPerks;
         SeasonPatches.Restarts = restarts;
+        SeasonPatches.Flea = flea;
         foreach (AbstractPatch patch in new AbstractPatch[]
         {
             new MapListPatch(), new RaidMapPatch(), new SquadChancePatch(), new CarPatch(), new QuestListPatch(),
             new RequestPatch(), new ModePatch(), new CardPatch(), new LauncherListPatch(), new NamePatch(),
             new ReservedNamePatch(), new CreationPatch(), new LoginPatch(), new RaidEndPatch(), new EpsilonPatch(),
-            new ServicesPatch(), new BarterPatch(), new InsurancePricePatch(), new InsurancePayPatch(), new HideoutPatch(), new SkillGainPatch()
+            new ServicesPatch(), new BarterPatch(), new InsurancePricePatch(), new InsurancePayPatch(), new HideoutPatch(), new SkillGainPatch(),
+            new FleaSearchPatch(), new FleaFilterPatch(), new FleaOfferPatch(), new FleaBuyPatch(), new FleaBuyPlayerPatch(), new FleaSellPatch(),
+            new FleaLevelPatch(), new FleaCommissionPatch(), new FleaBillPatch(), new FleaLetterPatch(), new FleaSalesPatch()
         })
             patch.Enable();
         fika.Enable();

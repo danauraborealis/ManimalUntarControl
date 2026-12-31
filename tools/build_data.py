@@ -12,7 +12,30 @@ ROLES = ['untarPatrolman', 'untarSecurity', 'untarQRF', 'untarSniper']
 PEACEKEEPER = '5935c25fb3acc3127c3d8cd9'
 RADIO = '6b1ee1fec5f32a044908fe95'
 CAPTURED = ['6b13e179f59dfc4a9f698e8d', '6b13ebdbf644adbfe16e57c1', '6b082d8218435408c90b9684']
-FUEL_TANKS = 1_000_000  # live's own goal, there is no flea market in its season yet either
+FLEA = '6b082d8218435408c90b9684'
+# the terms are from live's tracker, only the fuel is what one player can grind and the item levels are ours.
+# tanks of each kind, own offers, commission in percent, hours a letter keeps its items (none known for the last),
+# highest flea level of the items that can be traded (79 is as far as a player gets, 99 stays locked)
+FLEA_GOALS = [(50, 1, 15, 24, 15), (25, 2, 12, 32, 20), (20, 2, 10, 48, 25), (15, 3, 8, 60, 30), (12, 3, 6, 72, 35), (10, 4, 3, 72, 79)]
+FLEA_GOODS = [
+    "food, armor, rigs, pistols, shotguns, tools and basic weapon parts",
+    "fuel, electronics, household goods, SMGs, bolt-action rifles, headgear and stocks",
+    "ammo, magazines, assault rifles, machine guns, keys, backpacks, sights and suppressors",
+    "valuables, keycards, injectors and figurines",
+    "rare goods like LEDX, Tetriz and Virtex",
+    "everything else, like graphics cards and the best plates and scopes"]
+# live has one task for everybody, so the later ones are ours
+FLEA_TEXTS = [
+    ("The market is open, but it runs on what's left in the tanks. Half of our trucks are standing at the checkpoints because there's nothing to put in them.\n\nBring me another load. I'll have a second stall put up for you, and headquarters is willing to take a smaller cut from people who keep the wheels turning.",
+     "Good. The trucks are moving again, and your second stall is ready."),
+    ("You should see the paperwork. Goods lie around in our depots, then we have to clear them out because nobody came in time. More convoys would solve it, and convoys need fuel.\n\nHelp me out once more. Your deliveries will wait longer for you, and the commission goes down again.",
+     "That keeps the night convoys on the road. Take your time picking up your deliveries."),
+    ("Business is better than anyone at headquarters expected. They've asked me whether the market could handle more. It could, if the generators ran the whole day.\n\nYou know what I need. In return you get a third stall and better terms.",
+     "The lights stay on around the clock now. The third stall is yours."),
+    ("I'll be honest with you, my friend. The market brings in more than the mission costs, and I'd like it to stay that way through the winter. For that I need a reserve.\n\nFill it up for me, and I'll see to it that the commission drops once more.",
+     "A full depot is a beautiful sight. The new commission applies from today."),
+    ("One last delivery. With it the market can stand on its own, without me begging headquarters for every barrel.\n\nFor the people who built this with me the commission will be nothing more than a formality, and there's a fourth stall in it for you.",
+     "Then it's done. The best terms I can give, and you've earned them. It's a pleasure doing business with you.")]
 
 
 def load(p):
@@ -384,10 +407,32 @@ for qid in CAPTURED:
             kept.append(r)
         q['rewards'][phase] = kept
     quests[qid] = q
-for c in quests['6b082d8218435408c90b9684']['conditions']['AvailableForFinish']:
-    # live counts these for the whole server
-    c.update(value=FUEL_TANKS, globalQuestCounterId='')
-    c.get('props', {}).update(globalQuestCounterId='')
+flea = []
+for n, (tanks, limit, commission, hours, level) in enumerate(FLEA_GOALS):
+    qid = mid(f'quest/flea/{n + 1}') if n else FLEA
+    ids = {FLEA: qid}
+    if n:
+        quests[qid] = q = copy.deepcopy(quests[FLEA])
+        ids.update({c['id']: mid(f'{qid}/{c["id"]}') for c in q['conditions']['AvailableForFinish']})
+        q.update({k: v.replace(FLEA, qid) for k, v in q.items() if isinstance(v, str)}, QuestName=f'{q["QuestName"]} - Part {n + 1}')
+        after = copy.deepcopy(quests['6b13ebdbf644adbfe16e57c1']['conditions']['AvailableForStart'][0])
+        q['conditions']['AvailableForStart'] = [{**after, 'id': mid(f'{qid}/after'), 'target': flea[-1]['quest']}]
+    for c in quests[qid]['conditions']['AvailableForFinish']:
+        # live counts these for the whole server
+        c.update(id=ids.get(c['id'], c['id']), value=tanks, globalQuestCounterId='')
+        c.get('props', {}).update(globalQuestCounterId='')
+    flea.append({'quest': qid, 'offers': limit, 'commission': commission, 'letterHours': hours, 'itemLevel': level})
+    terms = f'<i><b>Flea Market: {limit} own offer{"s" * (limit > 1)} at a time, {commission}% commission, letters keep their items for {hours} hours. Opens trade in {FLEA_GOODS[n]}.</b></i>'
+    for t in locales.values():
+        if not n:
+            t[FLEA + ' description'] += '\n\n' + terms
+            continue
+        t.update({ids[k[:24]] + k[24:]: v for k, v in list(t.items()) if k[:24] in ids})
+        english = t[FLEA + ' name'] == locales['en'][FLEA + ' name']
+        t[qid + ' name'] += f' - Part {n + 1}' if english else f' ({n + 1}/{len(FLEA_GOALS)})'
+        t[qid + ' description'] = FLEA_TEXTS[n - 1][0] + '\n\n' + terms
+        t[qid + ' successMessageText'] = FLEA_TEXTS[n - 1][1]
+save('flea.json', flea)
 
 wiki_quests, wiki_text = build_wiki_quests(mid, items)
 wiki_text['ScavRole/UNTAR'] = 'UNTAR'

@@ -15,12 +15,14 @@
     <EmbeddedResource Include="zones.json" LogicalName="zones.json" />
     <EmbeddedResource Include="containers.json" LogicalName="containers.json" />
     <EmbeddedResource Include="perks.json" LogicalName="perks.json" />
+    <EmbeddedResource Include="..\data\flea.json" LogicalName="flea.json" />
     <EmbeddedResource Include="voice-levels.json" LogicalName="voice-levels.json" />
     <EmbeddedResource Include="routes.json" LogicalName="routes.json" />
     <EmbeddedResource Include="radio\*.wav" LogicalName="%(Filename)%(Extension)" />
     <Reference Include="$(Core)\BepInEx.Core.dll;$(Core)\BepInEx.Unity.IL2CPP.dll;$(Core)\Il2CppInterop.Runtime.dll;$(Core)\0Harmony.dll" Private="false" />
     <Reference Include="$(Interop)\Il2Cppmscorlib.dll;$(Interop)\Il2CppSystem.dll;$(Interop)\Il2CppSystem.Core.dll;$(Interop)\UnityEngine.CoreModule.dll;$(Interop)\UnityEngine.AudioModule.dll;$(Interop)\UnityEngine.AssetBundleModule.dll;$(Interop)\UnityEngine.PhysicsModule.dll;$(Interop)\UnityEngine.AIModule.dll;$(Interop)\Assembly-CSharp.dll;$(Interop)\Comfort.dll;$(Interop)\CoreServices.dll;$(Interop)\Comfort.Unity.dll;$(Interop)\Newtonsoft.Json.dll;$(Interop)\PlayerEnums.dll;$(Interop)\BitPacking.dll;$(Interop)\Diz.Binding.dll;$(Interop)\Sirenix.Serialization.dll;$(Interop)\UnityEngine.UI.dll;$(Interop)\Unity.TextMeshPro.dll" Private="false" />
     <Reference Include="$(GameRoot)\BepInEx\plugins\sptushonka\SPTushonka.Reflection.dll;$(GameRoot)\BepInEx\plugins\sptushonka\SPTushonka.Common.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.ScreenCaptureModule.dll" Private="false" Condition="'$(Testing)' == 'true'" />
   </ItemGroup>
   <!-- dotnet build Client/Client.csproj -c Release -t:PackageModForDistribution -->
   <Target Name="PackageModForDistribution" DependsOnTargets="Build">

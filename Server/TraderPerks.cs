@@ -52,7 +52,7 @@ public sealed class TraderPerks(SeasonTable season, SaveServer saves, Characters
 
     private static List<string> Lines(string id, int count) => Enumerable.Range(0, count).Select(i => id + " " + i).ToList();
 
-    private List<SeasonalPerkEffect> Effects(MongoId id, string kind)
+    internal List<SeasonalPerkEffect> Effects(MongoId id, string kind)
     {
         if (!characters.IsSeason(id) || saves.GetProfile(id).CharacterData?.PmcData?.SeasonalPerks is not { Count: > 0 } own) return [];
         return season.Perks.Personal.Where(p => own.Contains(p.Id)).SelectMany(p => p.Effects).Where(e => e.EffectId == kind).ToList();
@@ -79,9 +79,14 @@ public sealed class TraderPerks(SeasonTable season, SaveServer saves, Characters
         }).ToList();
     }
 
+    internal static bool IsMoney(MongoId tpl) => Money.Contains(tpl);
+
+    internal int MoreBarter(MongoId trader, MongoId id) =>
+        Effects(id, "trader_barter_count_offset").Where(e => e.TraderIds.Contains(trader)).Sum(e => ((JsonElement)e.ExtensionData["count"]).GetInt32());
+
     internal void RaiseBarters(TraderAssort assort, MongoId trader, MongoId id)
     {
-        int more = Effects(id, "trader_barter_count_offset").Where(e => e.TraderIds.Contains(trader)).Sum(e => ((JsonElement)e.ExtensionData["count"]).GetInt32());
+        int more = MoreBarter(trader, id);
         if (more == 0 || assort?.BarterScheme == null) return;
         foreach (var price in assort.BarterScheme.Values.SelectMany(s => s).SelectMany(s => s))
             if (!Money.Contains(price.Template)) price.Count += more;

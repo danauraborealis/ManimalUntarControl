@@ -55,7 +55,10 @@ public sealed class Plugin : BasePlugin
         IL2CPPChainloader.Instance.Finished += () => Try("injected probe", () => new InjectedProbe().Enable());
         Try("menu test", () => { ClassInjector.RegisterTypeInIl2Cpp<MenuTest>(); AddComponent<MenuTest>(); });
 #endif
-        Try("the season's closed flea market", () => new FleaPatch().Enable());
+        Try("the season's flea market", () => { new FleaSettingsPatch().Enable(); new FleaPatch().Enable(); new FleaTextPatch().Enable(); new FleaGoalPatch().Enable(); });
+        Try("flea market banner", () => new FleaBannerPatch().Enable());
+        Try("flea market item locks", () => { new FleaItemLockPatch().Enable(); new FleaLockHintPatch().Enable(); new FleaLockLabelPatch().Enable(); new FleaLockStashPatch().Enable(); new FleaLockInfoPatch().Enable(); });
+        Try("flea market in euros", () => { new FleaOfferWindowPatch().Enable(); new FleaPricePatch().Enable(); new FleaFeePatch().Enable(); new FleaRenewPatch().Enable(); });
         Try("season logo", () => new SeasonLogoPatch().Enable());
         Try("logo on the modifiers page", () => new ModifiersLogoPatch().Enable());
         Try("welcome pages", () => new WelcomePatch().Enable());

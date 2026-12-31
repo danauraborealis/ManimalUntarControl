@@ -33,6 +33,7 @@ internal static class SeasonPatches
     internal static HideoutPerks Hideout;
     internal static Restarts Restarts;
     internal static FikaRules Fika;
+    internal static Flea Flea;
 }
 
 [IgnoreAutoPatch]
