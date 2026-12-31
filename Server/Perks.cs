@@ -30,6 +30,7 @@ public sealed class Perks(ModData data, SeasonTable season, SaveServer saves, Ch
     MailSendService mail, ItemHelper items, TemplateTable templates, RandomUtil random, TimeUtil time)
 {
     private static readonly MongoId JuiceTime = new("69c406731d8aec4a2b0551bd");
+    private const string HideoutEffect = "hideout_area_starting_level";
     private const string DeadlineKey = "untarControlDeadline", EscapedKey = "untarControlEscaped";
     private Dictionary<MongoId, Dictionary<MongoId, int>> _mails;
 
@@ -46,6 +47,14 @@ public sealed class Perks(ModData data, SeasonTable season, SaveServer saves, Ch
         if (!characters.IsSeason(id) || saves.GetProfile(id).CharacterData?.PmcData?.SeasonalPerkEffectParameters?.Allergy is not { } known || !known.TryGetValue(JuiceTime, out var mine)) return;
         foreach (var effect in season.Perks.Personal.Where(p => p.Id == JuiceTime).SelectMany(p => p.Effects))
             mine.TargetItems = mine.TargetItems.Union(Fitting(effect)).ToList();
+    }
+
+    // characters made before 0.1.3 still have the wall up, and the gym and hall of fame are behind it
+    internal void KnockDownWall(MongoId id)
+    {
+        if (!characters.IsSeason(id) || saves.GetProfile(id).CharacterData?.PmcData is not { Hideout.Areas: not null, SeasonalPerks: { Count: > 0 } own } pmc) return;
+        foreach (var effect in season.Perks.Personal.Where(p => own.Contains(p.Id)).SelectMany(p => p.Effects).Where(e => e.EffectId == HideoutEffect))
+            BuildUp(effect, pmc, id);
     }
 
     private List<MongoId> Fitting(SeasonalPerkEffect effect) =>
@@ -86,9 +95,8 @@ public sealed class Perks(ModData data, SeasonTable season, SaveServer saves, Ch
                     if (Enum.TryParse(name, out SkillTypes type) && pmc.GetSkillFromProfile(type) is { } skill)
                         skill.Progress = Math.Max(skill.Progress, level * 100);
                 break;
-            case "hideout_area_starting_level":
-                foreach (int area in More<int[]>(effect, "areaTypes"))
-                    BuildUp(pmc, (HideoutAreas)area, More<int>(effect, "level"), id);
+            case HideoutEffect:
+                BuildUp(effect, pmc, id);
                 break;
             case "trader_starting_standing":
                 foreach (var trader in effect.TraderIds)
@@ -108,15 +116,27 @@ public sealed class Perks(ModData data, SeasonTable season, SaveServer saves, Ch
         }
     }
 
-    private void BuildUp(PmcData pmc, HideoutAreas type, int level, MongoId id)
+    private void BuildUp(SeasonalPerkEffect effect, PmcData pmc, MongoId id)
     {
+        int level = More<int>(effect, "level");
+        var types = More<int[]>(effect, "areaTypes");
+        var low = pmc.Hideout.Areas.Where(a => types.Contains((int)a.Type) && a.Level < level).ToList();
+        if (low.Count == 0) return;
+
         // building teaches, being given a hideout doesn't
         var skill = pmc.GetSkillFromProfile(SkillTypes.HideoutManagement);
         double before = skill?.Progress ?? 0;
-        var area = pmc.Hideout.Areas.FirstOrDefault(a => a.Type == type);
-        for (int left = level - (area?.Level ?? level); left > 0; left--)
-            hideout.UpgradeComplete(pmc, new HideoutUpgradeCompleteRequestData { AreaType = type }, id, outputs.GetOutput(id));
+        foreach (var area in low)
+            for (int left = level - (area.Level ?? level); left > 0; left--)
+            {
+                // the wall's first stages build themselves over hours, and SPT won't finish them while that clock runs
+                area.CompleteTime = 0;
+                area.Constructing = false;
+                hideout.UpgradeComplete(pmc, new HideoutUpgradeCompleteRequestData { AreaType = area.Type }, id, outputs.GetOutput(id));
+            }
         if (skill != null) skill.Progress = before;
+        // the game loads the finished hideout, it doesn't need to hear about it again
+        outputs.ResetOutput(id);
     }
 
     // live leaves nothing but the dogtag and empty pockets, not even a container
