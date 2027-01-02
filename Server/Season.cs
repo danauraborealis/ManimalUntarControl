@@ -7,12 +7,13 @@ using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Location;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Utils.Cloners;
 
 namespace UntarControl.Server;
 
 [Injectable(InjectionType.Singleton)]
-public sealed class Season(ModData data, Characters characters, Headless headless, Containers containers, ICloner cloner)
+public sealed class Season(ModData data, Characters characters, Headless headless, Containers containers, ICloner cloner, LocationTable locations)
 {
     private readonly ConditionalWeakTable<LocationBase, object> _seasonRaids = new();
 
@@ -85,10 +86,13 @@ public sealed class Season(ModData data, Characters characters, Headless headles
     {
         foreach (var entry in map.BotLocationModifier.AdditionalHostilitySettings ?? [])
         {
-            if (!entry.BotRole.Equals("pmcUSEC", StringComparison.OrdinalIgnoreCase) && !entry.BotRole.Equals("pmcBEAR", StringComparison.OrdinalIgnoreCase)) continue;
+            if (!IsPmc(entry)) continue;
             entry.UsecEnemyChance = entry.BearEnemyChance = data.Settings.HostilePmcSquads;
         }
     }
+
+    private static bool IsPmc(AdditionalHostilitySettings entry) =>
+        entry.BotRole.Equals("pmcUSEC", StringComparison.OrdinalIgnoreCase) || entry.BotRole.Equals("pmcBEAR", StringComparison.OrdinalIgnoreCase);
 
     internal void HideQuests(List<Quest> quests, MongoId session)
     {
@@ -118,6 +122,9 @@ public sealed class Season(ModData data, Characters characters, Headless headles
         map.SpawnPointParams = map.SpawnPointParams.Where(s => !SpawnsInExits.Contains(s.Id)).ToList();
 
         var hostility = (map.BotLocationModifier.AdditionalHostilitySettings ?? []).ToList();
+        // low level ground zero has no pmc entries of its own
+        if (!hostility.Any(IsPmc))
+            hostility.AddRange(locations.SandboxHigh.Base.BotLocationModifier.AdditionalHostilitySettings.Where(IsPmc).Select(cloner.Clone));
         foreach (var other in changes.Others)
         {
             var known = hostility.FirstOrDefault(h => h.BotRole.Equals(other.BotRole, StringComparison.OrdinalIgnoreCase));
